@@ -100,10 +100,17 @@ IMMP/data_preprocessed
 ------ zara2
 --------- train
 --------- val
---- SIT_processed
------- SIT_APTP_processed
---------- Cafe_street_1-002_agents_0_to_200
---------- Cafe_street_2-001_agents_0_to_200
+--- SIT_processed_1st
+------ Cafe_street_1-002_agents_0_to_200.pt
+------ Cafe_street_2-001_agents_0_to_200.pt
+...
+--- SIT_processed_2nd
+------ Cafe_street_1-002_agents_0_to_200
+------ Cafe_street_2-001_agents_0_to_200
+...
+--- SIT_processed_3rd
+------ Cafe_street_1-002_agents_0_to_200
+------ Cafe_street_2-001_agents_0_to_200
 ...
 --- THOR_processed
 ------ train
@@ -111,10 +118,11 @@ IMMP/data_preprocessed
 ------------------------------------
 ```
 
+
 ## 4. Preparing trained parameters in the source domain of the Game-Theoretic model
 ```bash
-PYTHONPATH=. python tools_baseline/Game_train/train_forecaster_Game.py
-PYTHONPATH=. python tools_baseline/Game_train/train_planner_Game.py
+PYTHONPATH=. python forecaster.py
+PYTHONPATH=. python planner.py
 ```
 
 ## 5. Merging using our IMMP method
