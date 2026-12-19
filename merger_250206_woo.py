@@ -29,7 +29,6 @@ from merging_factory.model_merge import Collect_Vector_foreplan, Collect_Vector,
 
 # NOTE: setting seed to reproducing
 from utils.reproduce_utils import set_seed
-# tensorboard --logdir /mnt/minseok/APTP/results/APTP/planner_merger/SIT__forecaster_best_ade__planner_best_ade_best_col_th06_best_fde_best_missrate_th05_5_10_15_20_25_30_35_40_45_50/Merging_at_SIT/merging_finetuning_logs --host ***REMOVED*** --port 6044
 
 def main(args, cfg):
     HISTORY, HORIZON = cfg['model']['history'], cfg['model']['horizon']

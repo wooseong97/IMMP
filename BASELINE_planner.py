@@ -1,4 +1,3 @@
-# tensorboard --logdir /mnt/minseok/APTP/results/APTP/planner_BASELINE/MIX_finetune_in_SIT_except_SIT/20250205_lr1e5/logs --host ***REMOVED*** --port 6015
 import os
 os.environ["CUDA_VISIBLE_DEVICES"] = '6'
 from argparse import ArgumentParser
@@ -218,4 +217,3 @@ if __name__ == "__main__":
     pl.seed_everything(cfg["seed"], workers=True)
     set_seed(cfg["seed"])
     main(args, cfg)
-    # tensorboard --logdir /mnt/minseok/APTP/results/APTP/planner/eth/250122_exp/logs --host ***REMOVED*** --port 6016

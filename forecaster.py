@@ -176,4 +176,3 @@ if __name__ == "__main__":
     pl.seed_everything(cfg["seed"], workers=True)
     set_seed(cfg["seed"])
     main(args, cfg)
-    # tensorboard --logdir /mnt/minseok/APTP/results/APTP/forecaster/eth/logs/debug --host ***REMOVED*** --port 6015
