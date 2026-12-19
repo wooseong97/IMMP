@@ -2,7 +2,7 @@ import os
 from tqdm import tqdm
 import shutil
 
-root_dir = "/mnt/jaewoo4tb/textraj/preprocessed_2nd/jrdb_v2_fps_2_5_frame_20_withRobot_joint"
+root_dir = "./preprocessed_2nd/jrdb_v2_fps_2_5_frame_20_withRobot_joint"
 train_dir = f"{root_dir}/train"
 val_dir = f"{root_dir}/val"
 

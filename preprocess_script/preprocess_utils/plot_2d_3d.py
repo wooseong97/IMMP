@@ -19,9 +19,9 @@ cNorm  = colors.Normalize(vmin=0, vmax=1)
 scalarMap = cmx.ScalarMappable(norm=cNorm, cmap=jet)
 
 frame_idx = "001000"
-target_label_2d = "/mnt/minseok/analyze/dataset/jrdb/train_dataset/labels/labels_2d_stitched/bytes-cafe-2019-02-07_0.json"
-target_label_3d = "/mnt/minseok/analyze/dataset/jrdb/train_dataset/labels/labels_3d/bytes-cafe-2019-02-07_0.json"
-target_img = "/mnt/minseok/analyze/dataset/jrdb/train_dataset/images/image_stitched/bytes-cafe-2019-02-07_0/" + frame_idx + ".jpg"
+target_label_2d = "data/jrdb/train_dataset/labels/labels_2d_stitched/bytes-cafe-2019-02-07_0.json"
+target_label_3d = "data/jrdb/train_dataset/labels/labels_3d/bytes-cafe-2019-02-07_0.json"
+target_img = "data/jrdb/train_dataset/images/image_stitched/bytes-cafe-2019-02-07_0/" + frame_idx + ".jpg"
 
 LIGHT_POSE_1 = np.array([
     [0.0,  -np.sqrt(2)/2, np.sqrt(2)/2, 0],
@@ -386,5 +386,5 @@ if __name__ == "__main__":
     plt.tight_layout() 
     plt.show()
 
-    plt.savefig("/mnt/jaewoo4tb/textraj/temp/crop_imgs/test.png", dpi=300)
+    plt.savefig("./temp/crop_imgs/test.png", dpi=300)
     print('finished.')

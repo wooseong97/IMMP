@@ -6,7 +6,7 @@ from tqdm import tqdm
 import glob
 import matplotlib.pyplot as plt
 
-data_root = '/mnt/jaewoo4tb/textraj/preprocessed_1st/jrdb_v1/'
+data_root = './preprocessed_1st/jrdb_v1/'
 
 nltk.download('punkt')
 nltk.download('averaged_perceptron_tagger')

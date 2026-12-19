@@ -84,8 +84,8 @@ class PlannerModel_uni_merge(nn.Module):
             if merging_dataset == args.test_dataset_name:
                 continue
             # NOTE: load initial weight, and extract weight per module
-            merging_forecaster_start = torch.load(f"/mnt/minseok/APTP/results/APTP/forecaster/{merging_dataset}/ckpt/initial_weight.pth")
-            merging_planner_start = torch.load(f"/mnt/minseok/APTP/results/APTP/planner/{merging_dataset}{args.planner_exp_name}/ckpt/initial_weight.pth")
+            merging_forecaster_start = torch.load(f"results/APTP/forecaster/{merging_dataset}/ckpt/initial_weight.pth")
+            merging_planner_start = torch.load(f"results/APTP/planner/{merging_dataset}{args.planner_exp_name}/ckpt/initial_weight.pth")
             self.forecaster_pretrained.load_state_dict(merging_forecaster_start, strict=True)
             self.planner_pretrained.load_state_dict(merging_planner_start, strict=True)
 
@@ -108,7 +108,7 @@ class PlannerModel_uni_merge(nn.Module):
             forecaster_sampling_epoch = ["best_ade"]
             planner_sampling_epoch = ["best_ade"] # 여기도 best_ade, best jerk 이런거 값으로 넣어줘도 좋을듯?
             for sampling_epoch in forecaster_sampling_epoch:   
-                merging_forecaster_end = torch.load(f"/mnt/minseok/APTP/results/APTP/forecaster/{merging_dataset}/ckpt/{sampling_epoch}.pth")   
+                merging_forecaster_end = torch.load(f"results/APTP/forecaster/{merging_dataset}/ckpt/{sampling_epoch}.pth")   
                 # breakpoint()
                 self.forecaster_pretrained.load_state_dict(merging_forecaster_end, strict=True)
                 
@@ -131,7 +131,7 @@ class PlannerModel_uni_merge(nn.Module):
                     current_forecaster_idx += 1
                     # forecaster_task_vector_dict.setdefault(module_forecaster_name, {}).setdefault(merging_dataset, {})[str(sampling_epoch)] = forecaster_vector
             for sampling_epoch in planner_sampling_epoch:    
-                merging_planner_end = torch.load(f"/mnt/minseok/APTP/results/APTP/planner/{merging_dataset}{args.planner_exp_name}/ckpt/{sampling_epoch}.pth")
+                merging_planner_end = torch.load(f"results/APTP/planner/{merging_dataset}{args.planner_exp_name}/ckpt/{sampling_epoch}.pth")
                 self.planner_pretrained.load_state_dict(merging_planner_end, strict=True)
                 """
                 merging_planner_end = list(self.planner_pretrained.parameters())  
@@ -244,7 +244,7 @@ class PlannerModel_uni_merge(nn.Module):
                         
         else:
             raise ValueError("아직 구현 X")
-            forecaster_dict = torch.load(f"/mnt/minseok/APTP/results/APTP/forecaster/{args.test_dataset_name}/ckpt/best_ade.pth") 
+            forecaster_dict = torch.load(f"results/APTP/forecaster/{args.test_dataset_name}/ckpt/best_ade.pth") 
             for name, param in self.forecaster_new.named_parameters():
                 if name in cur_weight:
                     self.forecaster_new._parameters[name] = cur_weight[name]

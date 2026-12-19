@@ -1,6 +1,6 @@
 import os
 # os.environ["CUDA_VISIBLE_DEVICES"] = '4'
-os.environ['HF_HOME'] = '/mnt/minseok/cache/'
+os.environ['HF_HOME'] = './cache/'
 from io import BytesIO
 
 import requests

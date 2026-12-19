@@ -9,7 +9,7 @@ from PIL import Image
 from io import BytesIO
 import sys
 import tqdm
-# sys.path.append('/mnt/jaewoo4tb/textraj')
+# sys.path.append('.')
 import pandas as pd
 import csv
 from bev.model import BEV
@@ -135,11 +135,11 @@ class Socials:
 class Caption3DPoseEngine:
     def __init__(self, conv_mode, num_frames):
         self.HORIZONTAL_MARGIN = 100
-        self.CROP_IMG_DIR = "/mnt/jaewoo4tb/textraj/temp/crop_imgs"
+        self.CROP_IMG_DIR = "./temp/crop_imgs"
         self.caption_count = 0
         self.agents = None
         # Load video captioning model (pllava)
-        # self.vid_model, self.vid_processor = load_pllava('/mnt/jaewoo4tb/nayoung_ws/zeropose/VFRL/PLLaVA/MODELS/pllava-13b', num_frames=num_frames, use_lora=True, weight_dir='/mnt/jaewoo4tb/nayoung_ws/zeropose/VFRL/PLLaVA/MODELS/pllava-13b', lora_alpha=4, pooling_shape=(num_frames, 12, 12))
+        # self.vid_model, self.vid_processor = load_pllava('MODELS/pllava-13b', num_frames=num_frames, use_lora=True, weight_dir='MODELS/pllava-13b', lora_alpha=4, pooling_shape=(num_frames, 12, 12))
         # self.vid_model = self.vid_model.to('cuda:0')
         # self.vid_model = self.vid_model.eval()
         
@@ -481,7 +481,7 @@ class Caption3DPoseEngine:
                 llm_response, conv = pllava_answer(conv=self.conv, model=self.vid_model, processor=self.vid_processor, do_sample=True, img_list=vid, max_new_tokens=50, print_res=False, prompt_override=prompt)
                 print(f'#: {self.caption_count}, {llm_response}')
                 for image_idx, image_ in enumerate(vid):
-                    image_.save(f'/mnt/jaewoo4tb/textraj/temp/{self.caption_count}_iter{image_idx}_frame{frame_idx}_scene{sceneIdx}.png')
+                    image_.save(f'./temp/{self.caption_count}_iter{image_idx}_frame{frame_idx}_scene{sceneIdx}.png')
                 # caption = caption[caption.find(next(filter(str.isalpha, caption))):]
                 self.caption_count += 1
                 # agent.caption = caption
@@ -617,9 +617,9 @@ def load_video(video, num_segments=8, return_msg=False, num_frames=4, resolution
 
 if __name__ == "__main__":
     target_frame = 20
-    target_label_2d = "/ssd4tb/jaewoo/t2p/jrdb/train_dataset/labels/labels_2d_stitched/bytes-cafe-2019-02-07_0.json"
-    target_label_3d = "/ssd4tb/jaewoo/t2p/jrdb/train_dataset/labels/labels_3d/bytes-cafe-2019-02-07_0.json"
-    img_dir = "/ssd4tb/jaewoo/t2p/jrdb/train_dataset/images/image_stitched/bytes-cafe-2019-02-07_0/"
+    target_label_2d = "data/jrdb/train_dataset/labels/labels_2d_stitched/bytes-cafe-2019-02-07_0.json"
+    target_label_3d = "data/jrdb/train_dataset/labels/labels_3d/bytes-cafe-2019-02-07_0.json"
+    img_dir = "data/jrdb/train_dataset/images/image_stitched/bytes-cafe-2019-02-07_0/"
     test = Caption3DPoseEngine()
     test.load_files(target_label_2d, target_label_3d, img_dir)
     test.preprocess_frame(target_frame) 

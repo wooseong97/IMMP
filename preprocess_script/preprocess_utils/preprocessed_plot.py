@@ -15,7 +15,7 @@ from tqdm import tqdm
 import os
 import sys
 
-sys.path.append('/mnt/jaewoo4tb/textraj/')
+sys.path.append('./')
 from bev.cfg import bev_settings
 from bev.post_parser import *
 
@@ -60,7 +60,7 @@ LIGHT_POSES = [LIGHT_POSE_1, LIGHT_POSE_2, LIGHT_POSE_3, LIGHT_POSE_4, LIGHT_POS
 
 class VizWhole:
     def __init__(self, scene_name, agent_dir, interaction_dir, final_preprocessed_dir, initial_frame):
-        self.img_root = f"/mnt/jaewoo4tb/t2p/jrdb/train_dataset/images/image_stitched/{scene_name}/"
+        self.img_root = f"data/jrdb/train_dataset/images/image_stitched/{scene_name}/"
         self.agent_processed = torch.load(agent_dir)
         self.interaction_processed = torch.load(interaction_dir)
         self.preprocessed_final = torch.load(final_preprocessed_dir)
@@ -447,9 +447,9 @@ class VizWhole:
 
 if __name__ == "__main__":
     viz = VizWhole('gates-to-clark-2019-02-28_1', \
-                   '/mnt/jaewoo4tb/textraj/preprocessed_1st/v1/bytes-cafe-2019-02-07_0_agents_0_to_1726.pt', \
-                    '/mnt/jaewoo4tb/textraj/preprocessed_1st/v1/bytes-cafe-2019-02-07_0_interactions_0_to_1726.pt', \
-                    '/mnt/jaewoo4tb/textraj/preprocessed_2nd/v1_fps_2_5_frame_20/bytes-cafe-2019-02-07_0_agents_0_to_1726/2.pt', 5)
+                   './preprocessed_1st/v1/bytes-cafe-2019-02-07_0_agents_0_to_1726.pt', \
+                    './preprocessed_1st/v1/bytes-cafe-2019-02-07_0_interactions_0_to_1726.pt', \
+                    './preprocessed_2nd/v1_fps_2_5_frame_20/bytes-cafe-2019-02-07_0_agents_0_to_1726/2.pt', 5)
     
     fig = plt.figure()
     ax = fig.add_subplot()

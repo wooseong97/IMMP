@@ -10,7 +10,7 @@ from matplotlib import colors
 import copy
 
 
-sys.path.append('/mnt/jaewoo4tb/textraj/')
+sys.path.append('./')
 from bev.cfg import bev_settings
 from bev.post_parser import *    
 
@@ -282,11 +282,11 @@ class Viz3D:
             ax.axis('off')
             # print(draw_person_idx)
             # plt.show()
-            fig.savefig(f"/mnt/jaewoo4tb/textraj/temp/test_pose_zero_{frame_idx}.jpg", dpi=300)
+            fig.savefig(f"./temp/test_pose_zero_{frame_idx}.jpg", dpi=300)
  
 
 if __name__ == "__main__":
-    target_scene = torch.load("/mnt/jaewoo4tb/textraj/preprocessed_2nd/v1_fps_2_5_frame_20/bytes-cafe-2019-02-07_0_agents_0_to_1726/0.pt")
+    target_scene = torch.load("./preprocessed_2nd/v1_fps_2_5_frame_20/bytes-cafe-2019-02-07_0_agents_0_to_1726/0.pt")
     viz3d = Viz3D(target_scene)
     viz3d.plot_3d()
     print('done')

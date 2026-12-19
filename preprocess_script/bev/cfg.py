@@ -47,7 +47,7 @@ def bev_settings(input_args=sys.argv[1:]):
 
     # Parsing args
     parser.add_argument('--imgs_dir', type=str, default='data/JRDB/jrdb/train_dataset/images/image_0/', help = 'Path to the input image / video')
-    parser.add_argument('--parsed_dir', type=str, default='/ssd4tb/jaewoo/t2p/preprocessed/jrdb', help = 'Path to save parsed data')
+    parser.add_argument('--parsed_dir', type=str, default='data_preprocessed/jrdb', help = 'Path to save parsed data')
     parser.add_argument('--split_by', type=int, default=3)
     parser.add_argument('--split_by_idx', type=int, default=0)
     parser.add_argument('--scene_idx', type=int, default=0)

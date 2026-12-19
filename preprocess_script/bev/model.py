@@ -1,8 +1,7 @@
 import torch
 import torch.nn as nn
 import sys
-# sys.path.append('/ssd4tb/jaewoo/t2p/ROMP/simple_romp')
-# sys.path.append('/home/user/anaconda3/envs/textraj/lib/python3.8/site-packages/bev/')
+# sys.path.append('ROMP/simple_romp')
 import numpy as np
 from romp.model import HigherResolutionNet, BasicBlock
 from bev.post_parser import CenterMap3D
@@ -328,7 +327,7 @@ class BEV(nn.Module):
         # if self.settings.show:
         #     h, w = outputs['rendered_image'].shape[:2]
         #     show_image = outputs['rendered_image'] if h<=1080 else cv2.resize(outputs['rendered_image'], (int(w*(1080/h)), 1080))
-        #     cv2.imwrite('/ssd4tb/jaewoo/t2p/viz_0913/test_1.png', show_image)
+        #     cv2.imwrite('viz/test_1.png', show_image)
         #     wait_func(self.settings.mode)
         return convert_tensor2numpy(outputs)
     

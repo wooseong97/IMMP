@@ -9,7 +9,7 @@ from PIL import Image
 from io import BytesIO
 import sys
 import tqdm
-# sys.path.append('/mnt/jaewoo4tb/textraj')
+# sys.path.append('.')
 import pandas as pd
 import csv
 from bev.model import BEV
@@ -147,12 +147,12 @@ class Socials:
 class Caption3DPoseEngine:
     def __init__(self, conv_mode, num_frames):
         self.HORIZONTAL_MARGIN = 100
-        # self.CROP_IMG_DIR = "/mnt/jaewoo4tb/textraj/temp/crop_imgs"
+        # self.CROP_IMG_DIR = "./temp/crop_imgs"
         self.caption_count = 0
         self.agents = None
         
         # Load video captioning model (pllava)
-        # self.vid_model, self.vid_processor = load_pllava('/mnt/jaewoo4tb/nayoung_ws/zeropose/VFRL/PLLaVA/MODELS/pllava-13b', num_frames=num_frames, use_lora=True, weight_dir='/mnt/jaewoo4tb/nayoung_ws/zeropose/VFRL/PLLaVA/MODELS/pllava-13b', lora_alpha=4, pooling_shape=(num_frames, 12, 12))
+        # self.vid_model, self.vid_processor = load_pllava('MODELS/pllava-13b', num_frames=num_frames, use_lora=True, weight_dir='MODELS/pllava-13b', lora_alpha=4, pooling_shape=(num_frames, 12, 12))
         # self.vid_model = self.vid_model.to('cuda:0')
         # self.vid_model = self.vid_model.eval()
         
@@ -464,7 +464,7 @@ class Caption3DPoseEngine:
             if agent_id_temp in occluded_boxes:
                 del annot2d[agent_id_temp]
         imgs = []
-        # /ssd4tb/sit_new/Cafe_street_1-002/cam_img/3/data_rgb/175.png
+        # data/SIT_dataset/sit_new/Cafe_street_1-002/cam_img/3/data_rgb/175.png
         for img_idx in range(1,6):
             imgs.append(cv2.imread(self.img_dir + f'/{img_idx}/data_rgb/' + str(target_frame) + ".png"))
         if self.agents is None: self.agents = {}
@@ -843,9 +843,9 @@ def pad_to_largest(images):
 
 if __name__ == "__main__":
     target_frame = 20
-    target_label_2d = "/ssd4tb/jaewoo/t2p/jrdb/train_dataset/labels/labels_2d_stitched/bytes-cafe-2019-02-07_0.json"
-    target_label_3d = "/ssd4tb/jaewoo/t2p/jrdb/train_dataset/labels/labels_3d/bytes-cafe-2019-02-07_0.json"
-    img_dir = "/ssd4tb/jaewoo/t2p/jrdb/train_dataset/images/image_stitched/bytes-cafe-2019-02-07_0/"
+    target_label_2d = "data/jrdb/train_dataset/labels/labels_2d_stitched/bytes-cafe-2019-02-07_0.json"
+    target_label_3d = "data/jrdb/train_dataset/labels/labels_3d/bytes-cafe-2019-02-07_0.json"
+    img_dir = "data/jrdb/train_dataset/images/image_stitched/bytes-cafe-2019-02-07_0/"
     test = Caption3DPoseEngine()
     test.load_files(target_label_2d, target_label_3d, img_dir)
     test.preprocess_frame(target_frame) 

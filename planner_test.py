@@ -142,9 +142,9 @@ def parse_args():
     # planner_ckpt = "results/APTP/planner_merger/SIT__forecaster_best_ade__planner_best_ade_best_col_th06_best_fde_best_missrate_th05_5_10_25/Merging_at_SIT/ckpt/merged_planner_finetuned/best_ade.pth"
 
     # NOTE: 3. ModelMerging: SIT__forecaster_best_ade_30_60__planner_best_ade_best_col_th06_best_fde_best_missrate_th05_5_10_25
-    # forecaster_ckpt = "/mnt/minseok/APTP/results/APTP/planner_merger/SIT__forecaster_best_ade_30_60__planner_best_ade_best_col_th06_best_fde_best_missrate_th05_5_10_25/Merging_at_SIT/ckpt/merged_forecaster/best_ade.pth"
-    # planner_ckpt = "/mnt/minseok/APTP/results/APTP/planner_merger/SIT__forecaster_best_ade_30_60__planner_best_ade_best_col_th06_best_fde_best_missrate_th05_5_10_25/Merging_at_SIT/ckpt/merged_planner/best_ade.pth"
-    # planner_ckpt = "/mnt/minseok/APTP/results/APTP/planner_merger/SIT__forecaster_best_ade_30_60__planner_best_ade_best_col_th06_best_fde_best_missrate_th05_5_10_25/Merging_at_SIT/ckpt/merged_planner_finetuned/best_ade.pth"
+    # forecaster_ckpt = "results/APTP/planner_merger/SIT__forecaster_best_ade_30_60__planner_best_ade_best_col_th06_best_fde_best_missrate_th05_5_10_25/Merging_at_SIT/ckpt/merged_forecaster/best_ade.pth"
+    # planner_ckpt = "results/APTP/planner_merger/SIT__forecaster_best_ade_30_60__planner_best_ade_best_col_th06_best_fde_best_missrate_th05_5_10_25/Merging_at_SIT/ckpt/merged_planner/best_ade.pth"
+    # planner_ckpt = "results/APTP/planner_merger/SIT__forecaster_best_ade_30_60__planner_best_ade_best_col_th06_best_fde_best_missrate_th05_5_10_25/Merging_at_SIT/ckpt/merged_planner_finetuned/best_ade.pth"
 
 
     # NOTE: 추가실험: 250304

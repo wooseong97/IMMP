@@ -10,7 +10,7 @@ from PIL import Image
 from io import BytesIO
 import sys
 import tqdm
-sys.path.append('/mnt/jaewoo4tb/textraj')
+sys.path.append('.')
 import pandas as pd
 import csv
 from bev.model import BEV
@@ -143,7 +143,7 @@ class Socials:
 class Caption3DPoseEngine:
     def __init__(self, conv_mode, num_frames):
         self.HORIZONTAL_MARGIN = 100
-        self.CROP_IMG_DIR = "/mnt/jaewoo4tb/textraj/temp/crop_imgs"
+        self.CROP_IMG_DIR = "./temp/crop_imgs"
         self.caption_count = 0
         self.agents = None
 
@@ -473,7 +473,7 @@ class Caption3DPoseEngine:
             # cv2.circle(img_, (int(agent_pos[-1, 0]), int(agent_pos[-1, 1])), 5, (0, 0, 255), -1, cv2.LINE_AA)       # (x, y)
             # print(f'cap_count: {self.caption_count} / {caption}')
             # img_ = Image.fromarray(img_)
-            # img_.save(f'/mnt/jaewoo4tb/textraj/temp_zara2/{self.caption_count}_frame{frame_idx}_agent{agent_id}_scene{sceneIdx}.png')
+            # img_.save(f'./temp_zara2/{self.caption_count}_frame{frame_idx}_agent{agent_id}_scene{sceneIdx}.png')
             # self.caption_count += 1
             # # # # # # # # # # # For debugging # # # # # # # # # #
             
@@ -521,9 +521,9 @@ def find_closest_obstacle(binary_map, binary_map_boundary, start_col, start_row,
 
 if __name__ == "__main__":
     target_frame = 20
-    target_label_2d = "/ssd4tb/jaewoo/t2p/jrdb/train_dataset/labels/labels_2d_stitched/bytes-cafe-2019-02-07_0.json"
-    target_label_3d = "/ssd4tb/jaewoo/t2p/jrdb/train_dataset/labels/labels_3d/bytes-cafe-2019-02-07_0.json"
-    img_dir = "/ssd4tb/jaewoo/t2p/jrdb/train_dataset/images/image_stitched/bytes-cafe-2019-02-07_0/"
+    target_label_2d = "data/jrdb/train_dataset/labels/labels_2d_stitched/bytes-cafe-2019-02-07_0.json"
+    target_label_3d = "data/jrdb/train_dataset/labels/labels_3d/bytes-cafe-2019-02-07_0.json"
+    img_dir = "data/jrdb/train_dataset/images/image_stitched/bytes-cafe-2019-02-07_0/"
     test = Caption3DPoseEngine()
     test.load_files(target_label_2d, target_label_3d, img_dir)
     test.preprocess_frame(target_frame) 

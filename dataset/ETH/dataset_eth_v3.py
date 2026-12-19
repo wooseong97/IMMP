@@ -10,7 +10,6 @@ from torch.utils.data import Dataset
 from torch.utils.data import DataLoader
 from torch.utils.data.sampler import SubsetRandomSampler
 import sys
-sys.path.append("/mnt/minseok/APTP")
 from utils.eth_utils import preprocess
 from utils.eth_utils import get_ethucy_split
 import random
@@ -52,7 +51,7 @@ class ForecastDataset_ETH(Dataset):
             plt.legend()
             plt.grid(True)
                 # plt.show()
-            folder_name = '/mnt/jaewoo4tb/predplan_ddpo/temp'
+            folder_name = 'temp'
             if not os.path.exists(folder_name):
                 os.makedirs(folder_name)
             # self.logger.add_figure(f'viz/ddpo_imgidx{batch_index}', plt.gcf(), self.global_step)    

@@ -18,8 +18,8 @@ import glob
 
 class ObjectGetter:
     def __init__(self, panoptic_result_root, output_root, pcd_roots):
-        global_config = "/mnt/jaewoo4tb/textraj/parser_model/calibration/defaults.yaml"
-        camera_config = "/mnt/jaewoo4tb/textraj/parser_model/calibration/cameras.yaml"
+        global_config = "preprocess_script/parser_model/calibration/defaults.yaml"
+        camera_config = "preprocess_script/parser_model/calibration/cameras.yaml"
 
         with open(global_config) as f:
             self.global_config_dict = yaml.safe_load(f)
@@ -157,8 +157,8 @@ class PCViz:
     def __init__(self, panop_dict_root, pc_cluster_root, r=10, z_off=10):
         self.__panop_dict_root = panop_dict_root
         self.__pc_cluster_root = pc_cluster_root
-        self.__stuff_list = torch.load("/mnt/jaewoo4tb/textraj/parser_model/stuff.pt")
-        self.__stuff_colors = torch.load("/mnt/jaewoo4tb/textraj/parser_model/stuff_colors.pt")
+        self.__stuff_list = torch.load("preprocess_script/parser_model/stuff.pt")
+        self.__stuff_colors = torch.load("preprocess_script/parser_model/stuff_colors.pt")
         self.fig = plt.figure(figsize=(10, 10))
 
         self.__r = r
@@ -219,7 +219,7 @@ class PCViz:
         print(f"[SAVE] {frame_from} - {frame_to} SAVING...")
         
         anim = animation.FuncAnimation(self.fig, self.__animate, frames=range(frame_from, frame_to), blit=False)
-        anim.save(f"/mnt/jaewoo4tb/textraj/parser_model/{frame_from}.gif", fps=60)
+        anim.save(f"preprocess_script/parser_model/{frame_from}.gif", fps=60)
         print(f"[SAVE] {frame_from} - {frame_to} SAVE COMPLETE")
     
     def viz(self, name, process_num=5, step=18, total_frame=200):
@@ -242,7 +242,7 @@ class PCViz:
                 process.join()
         
         images = []
-        gif_names = natsort.natsorted(glob.glob("/mnt/jaewoo4tb/textraj/parser_model/*.gif"))
+        gif_names = natsort.natsorted(glob.glob("preprocess_script/parser_model/*.gif"))
         print(gif_names)
         for gif_name in gif_names:
             gif = Image.open(gif_name)
@@ -251,7 +251,7 @@ class PCViz:
         print(f"total {len(images)} gifs")
 
         # 첫 번째 이미지를 기준으로 새로운 GIF를 만듭니다.
-        images[0].save(f"/mnt/jaewoo4tb/textraj/parser_model/pc_clustered_viz/{name}.gif",
+        images[0].save(f"preprocess_script/parser_model/pc_clustered_viz/{name}.gif",
                         save_all=True,
                         append_images=images[1:], 
                         duration=100, 
@@ -262,14 +262,14 @@ class PCViz:
 
 
 if __name__ == "__main__":
-    test = ObjectGetter("/mnt/jaewoo4tb/textraj/parser_model/panoptic_results/", \
-                        "/mnt/jaewoo4tb/textraj/parser_model/pc_clustered/", \
-                        ["/mnt/jaewoo4tb/t2p/jrdb/train_dataset/pointclouds/upper_velodyne/gates-to-clark-2019-02-28_1/", \
-                         "/mnt/jaewoo4tb/t2p/jrdb/train_dataset/pointclouds/lower_velodyne/gates-to-clark-2019-02-28_1/", ])
+    test = ObjectGetter("preprocess_script/parser_model/panoptic_results/", \
+                        "preprocess_script/parser_model/pc_clustered/", \
+                        ["data/jrdb/train_dataset/pointclouds/upper_velodyne/gates-to-clark-2019-02-28_1/", \
+                         "data/jrdb/train_dataset/pointclouds/lower_velodyne/gates-to-clark-2019-02-28_1/", ])
     
     for i in tqdm(range(0, 100)):
         # test.get_object_points(i)
         pass
 
-    viz = PCViz("/mnt/jaewoo4tb/textraj/parser_model/panoptic_results/", "/mnt/jaewoo4tb/textraj/parser_model/pc_clustered/", r=5, z_off=5)
+    viz = PCViz("preprocess_script/parser_model/panoptic_results/", "preprocess_script/parser_model/pc_clustered/", r=5, z_off=5)
     viz.viz("close_look", process_num=5, step=18, total_frame=100)
