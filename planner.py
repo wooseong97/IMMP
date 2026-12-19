@@ -207,4 +207,3 @@ if __name__ == "__main__":
     pl.seed_everything(cfg["seed"], workers=True)
     set_seed(cfg["seed"])
     main(args, cfg)
-    # tensorboard --logdir /mnt/minseok/APTP/results/DTPP/planner_merger/SIT_DTPP__forecaster_best_ade_best_col_th06_best_fde_best_missrate_th05_5_10_15__planner_best_ade_best_col_th06_best_fde_best_missrate_th05_5_10_15/Merging_at_SIT/merging_logs --host ***REMOVED*** --port 6009
